@@ -68,5 +68,25 @@ flowchart TD
 - [導入・受入テスト](docs/ACCEPTANCE_TESTS.md)
 - [公式情報・公開チェック](docs/REFERENCES_AND_RELEASE.md)
 - [Codex CLI連携](optional/codex-cli/README.md)
+- [初回セットアップ用プロンプト](00_START_HERE_PROMPT.md)
+
+## よくある質問（FAQ）
+
+### Q. API キーや専用サーバー、プログラミング環境は必要ですか？
+初期導入には不要です。ChatGPT の標準機能（Space / Page / dot / 定期タスク）だけで研究立案・実行・独立レビューのワークフローを立ち上げられます。ローカル実行や計算サーバー連携が必要になった段階で、`optional/codex-cli/` を使って Codex CLI を追加できます。
+
+### Q. ChatGPT の dot と Codex CLI はどう使い分けますか？
+研究方針や進捗の正本は **Space / Page** に集約します。**研究立案用 Chat** が Page に計画メモを残し、**dot** がそれを参照して実装・計算・解析・考察を進めます。研究者（自分）は **dot への直接指示** と **Codex CLI への直接解析依頼** のどちらも使い分けられ、指定ワークスペース内のみ権限を付与して安全に運用できます。
+
+### Q. 計算化学・計算科学以外の分野でも使えますか？
+はい。テンプレートとプロンプトは汎用設計のため、データサイエンス、機械学習、バイオインフォマティクス、文献調査中心の研究など幅広い分野にそのまま転用できます。
+
+## English Overview
+
+**AI Research Starter Kit** is a lightweight, ChatGPT-first multi-agent workflow template for scientific and computational research—requiring **no external API keys, databases, or custom servers** to get started.
+
+- **Role Separation**: Splits research into a **Research Planner**, an execution agent (**dot**), an optional **Codex CLI** runner within a scoped workspace permission boundary, and an **Independent Reviewer** running periodic diff-only checks.
+- **Single Source of Truth**: Uses **ChatGPT Space / Page** as the shared hub for research plans, calculation/analysis results, reviews, and approval boundaries.
+- **Quick Start**: Attach the kit ZIP (or `START_HERE.md`) to ChatGPT and paste the prompt from `00_START_HERE_PROMPT.md` or `prompts/00_BOOTSTRAP.md` to initialize your workspace interactively.
 
 本キットは非公式の研究運用テンプレート。研究結果の妥当性・計算環境の安全性・利用規約への適合は研究者が最終確認する。v0.1.0は仕様とプロンプトの配布版であり、異なるアカウントでの実動作は受入テストを必要とする。
