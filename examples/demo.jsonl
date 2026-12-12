@@ -1,0 +1,10 @@
+{"event":"start","study":"DEMO","plan":"v1","state":"TEST","executor":"dot","reviewer":"peer"}
+{"event":"result","actor":"dot","id":"DEMO-R0001","plan":"v1","run":"trial-A","criteria":"中央値20%以上短縮かつ差0.1 kcal/mol以内","comparison":"同じ入力・CPU数、各3回","finding":"A 120 s、B 95 s、エネルギー差0.02 kcal/mol","evidence":"架空の計測表A","limitation":"個別試行は未確認"}
+{"event":"publish","actor":"dot","id":"DEMO-R0001","previous":"NONE","plan":"v1","publication_rev":"pub-1"}
+{"event":"result","actor":"dot","id":"DEMO-R0002","handoff_id":"extra-B","plan":"v1","run":"trial-B","criteria":"全試行で収束","comparison":"同じ入力で実行順を交互に変更","finding":"Bは3回中1回が未収束","evidence":"架空の計測表B","limitation":"未収束原因は未同定"}
+{"event":"result","actor":"dot","id":"DEMO-R0002","handoff_id":"extra-B","plan":"v1","run":"trial-B","criteria":"全試行で収束","comparison":"同じ入力で実行順を交互に変更","finding":"Bは3回中1回が未収束","evidence":"架空の計測表B","limitation":"未収束原因は未同定"}
+{"event":"review","actor":"peer","id":"DEMO-R0001","plan":"v1","verdict":"条件付き","basis":"中央値は20.8%短縮、個別値なし","alternative":"実行順の影響","control":"同一入力でAとBを交互に比較","next":"個別時間と収束の確認","publication_rev":"pub-1","review_rev":"review-1"}
+{"event":"ack","actor":"peer","id":"DEMO-R0001","plan":"v1","previous":"NONE","reread":true,"publication_rev":"pub-1","review_rev":"review-1"}
+{"event":"publish","actor":"dot","id":"DEMO-R0002","plan":"v1","previous":"DEMO-R0001","publication_rev":"pub-2"}
+{"event":"review","actor":"peer","id":"DEMO-R0002","plan":"v1","verdict":"要再検証","basis":"3回中1回が未収束","alternative":"反復上限による打切り","control":"既存ログで残差と反復上限を照合","next":"失敗を含む全試行の内訳を報告","publication_rev":"pub-2","review_rev":"review-2"}
+{"event":"ack","actor":"peer","id":"DEMO-R0002","plan":"v1","previous":"DEMO-R0001","reread":true,"publication_rev":"pub-2","review_rev":"review-2"}

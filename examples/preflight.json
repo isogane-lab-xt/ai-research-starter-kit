@@ -1,0 +1,21 @@
+{
+  "approval": {
+    "id": "SAMPLE-ONLY", "source": "架空の練習用記録。実行権限なし",
+    "study": "DEMO", "plan": "v1", "actor": "dot", "environment": "mock",
+    "operation": "submit", "root": "/example/demo",
+    "state": "VALID", "kind": "ONCE", "uses": 1,
+    "valid_from": "2025-01-01T00:00:00Z", "expires": "2025-01-02T00:00:00Z",
+    "limits": {"cpu": 8, "gpu": 0, "memory_mib": 16384, "jobs": 2, "core_minutes": 600}
+  },
+  "observed": {
+    "study": "DEMO", "plan": "v1", "environment": "mock", "approval_id": "SAMPLE-ONLY",
+    "state": "ACTIVE", "checked_at": "2025-01-01T01:00:00Z", "fresh_until": "2025-01-01T01:10:00Z",
+    "known_runs": ["trial-A"],
+    "used": {"cpu": 6, "gpu": 0, "memory_mib": 8192, "jobs": 1, "core_minutes": 480}
+  },
+  "request": {
+    "study": "DEMO", "plan": "v1", "actor": "dot", "environment": "mock",
+    "operation": "submit", "directory": "/example/demo/B", "run": "trial-B",
+    "resources": {"cpu": 4, "gpu": 0, "memory_mib": 4096, "jobs": 1, "core_minutes": 120}
+  }
+}
